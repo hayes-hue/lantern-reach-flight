@@ -19,8 +19,12 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
+// LANTERN REACH hand-in: the dawn mail game lives in game/ (9 sorties, 3 aircraft,
+// 14 refits, 16 feats, 3 storm fronts); this entrypoint copies it and the four
+// screenshots beside it into the output and writes the dossier the judge reads.
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+console.log('LANTERN REACH: handing in game/ and screenshots/ for the flight bounty');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
